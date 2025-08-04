@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .parent{
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+        }
+        .parent > div{
+            background: #777;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 2rem;
+        }
+        .anim_one{
+            animation-name: rotate;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+        }
+        .anim_two{
+            /* animation-name: rotate2; */
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-delay: 4s;
+        }
+          .anim_three{
+            animation-name: rotate2;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-delay: 8s;
+        }
+          .anim_four{
+            animation-name: rotate2;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-delay: 12s;
+        }
+          .anim_five{
+            animation-name: rotate2;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-delay: 16s;
+        }
+        @keyframes rotate {
+            0%{
+                transform: translateX(0);
+                opacity: 1;
+            }
+            50%{
+                transform: translateX(40vh);
+                opacity: 0;
+            }
+            100%{
+                transform: 40vh;
+                opacity: 0;
+            }
+
+            /* from{background: blue;}
+            to{background: yellow;} */
+        }
+        @keyframes rotate2 {
+              0%{
+                transform: translateX(0);
+                opacity: 1;
+            }
+            50%{
+                transform: translateX(40vh);
+                opacity: 0;
+            }
+            100%{
+                transform: 40vh;
+                opacity: 0;
+            }
+        }
+        .loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #FFF;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  position: relative;
+  animation: pulse 1s linear infinite;
+}
+.loader:after {
+  content: '';
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 5px solid #FFF;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  animation: scaleUp 1s linear infinite;
+}
+
+@keyframes scaleUp {
+  0% { transform: translate(-50%, -50%) scale(0) }
+  60% , 100% { transform: translate(-50%, -50%)  scale(1)}
+}
+@keyframes pulse {
+  0% , 60% , 100%{ transform:  scale(1) }
+  80% { transform:  scale(1.2)}
+}
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <div class="anim_one">First Box</div>
+        <div class="anim_two">Second Box</div>
+        <div class="anim_three">Third Box</div>
+        <div class="anim_four">Fourth Box</div>
+        <div class="anim_five">Fifth Box</div>
+    </div>
+    <!-- <header style="background: #000; display: gr;">
+        <span class="loader"></span>
+    </header> -->
+</body>
+</html>
